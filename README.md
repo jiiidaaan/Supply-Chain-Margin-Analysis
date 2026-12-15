@@ -91,10 +91,14 @@ Across all products, when one product costs more than another, its price is only
 
 ## Recommendations
 
-1. **Set a markup floor of 1.33× unit cost**, and review the prices of the 42 products below it. Without discounts, they would have no loss-making orders.
-2. **Make discount approval check product margin**, so no discount can push an order below cost.
-3. **Review supplier and input costs for Subcategory B with procurement**, since its products cost about 1.7× as much as similar products.
-4. **Collect the missing data** (see [Data still needed](#data-still-needed)) to confirm *why* these prices were set where they are.
+| Priority | Recommendation | How it makes an impact | Metric to track |
+|---|---|---|---|
+| High | Cap discounts on the 42 low-markup products so that no order sells below cost | Every loss-making order comes from these products after a discount. Without discounts, they would earn 15.6% and have no loss-making orders | Loss-making completed orders (1,346 over the period) |
+| High | Reprice the 42 low-markup products to at least 1.33× unit cost | At that markup, even the maximum 25% discount keeps the order above cost | Margin on these products (now 3.6%) |
+| Medium | Set a pricing rule so that a product's price rises with its unit cost | Today, prices follow only about half of any difference in cost. That is what pulls down Subcategory B and the high-cost products | Subcategory B margin on its other products (now 36.2%, against 44.4% elsewhere) |
+| Medium | Review with procurement why the high-cost products cost so much more than similar products | Lower costs would raise markup without a price change | Unit cost compared with similar products: low-markup products 1.43×, Subcategory B products 1.73× |
+
+To confirm *why* prices were set where they are, see [Data still needed](#data-still-needed).
 
 ## Other observations
 
