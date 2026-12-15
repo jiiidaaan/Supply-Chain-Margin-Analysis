@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prices don't keep up with product cost</title>
+<style>
+  @page { size: A4; margin: 20mm;
+    @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 9px sans-serif; color: #888; } }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #111; font-size: 10.5pt; line-height: 1.4; margin: 0; }
+  h1 { font-size: 19pt; line-height: 1.2; margin: 0 0 4px; }
+  .scope { color: #555; font-size: 9.5pt; margin: 0 0 18px; }
+  h2 { font-size: 12.5pt; margin: 16px 0 6px; border-bottom: 1px solid #ddd; padding-bottom: 3px; break-after: avoid; }
+  ul { padding-left: 18px; margin: 0; }
+  li { margin-bottom: 6px; }
+  .chart { break-inside: avoid; margin: 6px 0 8px; }
+  .chart img { width: 56%; display: block; }
+  .unverified { color: #555; }
+  table { border-collapse: collapse; width: 100%; font-size: 9.5pt; }
+  th, td { text-align: left; vertical-align: top; padding: 4px 8px; border-bottom: 1px solid #ddd; }
+  th { border-bottom: 1.5px solid #333; }
+  tr { break-inside: avoid; }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+  .high { color: #1f5fa8; }
+</style>
+</head>
+<body>
+
+<h1>Prices don't keep up with product cost, and that causes every loss-making order and Subcategory B's weak margin</h1>
+<p class="scope">Sales orders, January 2022 to September 2024, completed orders only.</p>
+
+<h2>What we found</h2>
+<ul>
+  <li><strong>42 of our 200 products earn almost nothing: a 3.6% margin, against 43.2% on the rest. They account for all 1,346 loss-making orders.</strong> They bring in 17.8% of completed revenue. These products sell for less than 1.33 times their unit cost, so a discount of up to 25% (the maximum we give) can push an order below cost. Their discounts are no deeper than anyone else's (12.5% on average for both). The problem is the price they start from. Most of the shortfall (60%) is because they cost more than similar products, at a median of 1.43× their peers. The rest (40%) is because they're priced lower, at 0.90× their peers.
+    <div class="chart"><img src="charts/finding-1.svg" alt="Margin: 42 near-cost products 3.6%, other 158 products 43.2%"></div>
+  </li>
+  <li><strong>Subcategory B earns a 27.2% margin, against 38.0% for the other subcategories. On 17% of revenue, that is the weakest of the five.</strong> About half the gap is because B holds a larger share of the near-cost products above: they are 29% of B's revenue against 15% elsewhere. The other half comes from B's other products, which earn 36.2% against 44.4%.
+    <div class="chart"><img src="charts/finding-2.svg" alt="Margin by subcategory: A 40.0%, B 27.2%, C 38.5%, D 34.6%, E 38.4%"></div>
+  </li>
+  <li><strong>B's other products earn less because they cost more, and their prices don't rise to match.</strong> A typical B product costs 73% more than similar products in its category but sells for only 21% more. This happens across the whole range: a product that costs 10% more than its peers typically sells for only about 5% more. Once cost is allowed for, B is priced the same as everything else. It is a high-cost subcategory caught by the same habit. <span class="unverified">It may be a premium or higher-spec line whose extra cost was never passed into price (likely, not verified: needs to know what Subcategory B is and how it is priced).</span>
+    <div class="chart"><img src="charts/finding-3.svg" alt="Typical B product vs peers: unit cost 1.73x, price 1.21x"></div>
+  </li>
+  <li><strong>Why some products cost so much more isn't known yet.</strong> <span class="unverified">It may come from supplier or input costs (likely, not verified: needs a per-product cost breakdown). Some low prices may also be launch offers that were never raised (likely, not verified: needs reliable launch and promotion records).</span></li>
+</ul>
+
+<h2>Recommendations</h2>
+<table>
+  <tr><th>Priority</th><th>Recommendation</th><th>How it makes an impact</th><th>Metric to track</th></tr>
+  <tr><td class="high">High</td><td>Cap discounts on the 42 near-cost products so that no order sells below cost</td><td>Every loss-making order comes from these products after a discount. With no discounts they would earn 15.6% and lose money on no orders</td><td>Loss-making completed orders (1,346 over the period)</td></tr>
+  <tr><td class="high">High</td><td>Reprice the 42 near-cost products to at least 1.33× unit cost</td><td>At that level even the maximum 25% discount stays above cost</td><td>Margin on these products (now 3.6%)</td></tr>
+  <tr><td>Medium</td><td>Set a pricing rule so a product's price rises with its unit cost</td><td>Prices follow only about half of cost differences today, which is what pulls Subcategory B and the high-cost products down</td><td>Subcategory B margin on regular products (now 36.2%, against 44.4% elsewhere)</td></tr>
+  <tr><td>Medium</td><td>Review why the high-cost products cost so much more than similar products</td><td>Lower costs would raise markup without a price change</td><td>Unit cost against similar products: near-cost products 1.43×, B products 1.73×</td></tr>
+</table>
+
+<h2>Still unknown</h2>
+<ul>
+  <li><strong>Pricing policy and price history for the near-cost products:</strong> these would show who set the prices and whether any cost-plus rule applied.</li>
+  <li><strong>Discount approval rules:</strong> these would show whether anyone checks a product's margin before approving a discount.</li>
+  <li><strong>Reliable launch dates and promotion records:</strong> these would show whether low prices were launch offers that were never ended.</li>
+  <li><strong>A per-product cost breakdown:</strong> this would show why some products cost so much more than their peers.</li>
+  <li><strong>What Subcategory B is (tier, product line or channel) and how it is priced:</strong> this would confirm whether its extra cost is meant to be passed into price.</li>
+</ul>
+
+</body>
+</html>

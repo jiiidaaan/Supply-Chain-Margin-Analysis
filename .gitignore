@@ -1,0 +1,13 @@
+# Environment
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Local working notes (kept off the public repo)
+notes/
+CLAUDE.md
+CONTEXT.md
+
+# kagglehub download marker
+data/.complete/
