@@ -139,7 +139,6 @@ These patterns turned up during exploration but weren't investigated:
 │   ├── charts/              Chart scripts and SVGs
 │   ├── README.md            Full technical write-up
 │   └── findings.pdf         Stakeholder report
-├── GLOSSARY.md              Definitions of the key terms
 ├── download_data.py         Re-downloads the raw data from Kaggle
 └── requirements.txt
 ```
