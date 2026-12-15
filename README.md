@@ -17,7 +17,6 @@
 - [Data still needed](#data-still-needed)
 - [Repository structure](#repository-structure)
 - [How to run](#how-to-run)
-- [Contact](#contact)
 
 ## Business problem
 
@@ -155,10 +154,3 @@ python analysis/checks/P1/N1.py    # run any check or chart script from the proj
 ```
 
 To fetch the raw data again, run `python download_data.py`. This needs Kaggle credentials.
-
-## Contact
-
-- LinkedIn: https://linkedin.com/in/khaiyuankam
-- GitHub: https://github.com/jiiidaaan
-
-
