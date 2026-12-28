@@ -15,6 +15,7 @@
 - [Other observations](#other-observations)
 - [Limitations](#limitations)
 - [Data still needed](#data-still-needed)
+- [Dashboard](#dashboard)
 - [Repository structure](#repository-structure)
 - [How to run](#how-to-run)
 
@@ -123,6 +124,18 @@ These patterns turned up during exploration but weren't investigated:
 - A bill of materials or per-product cost build-up that links procurement to COGS
 - What Subcategory B represents (tier, product line or channel) and its pricing policy
 
+## Dashboard
+
+**Supply Chain Health** is a separate piece from the margin analysis above. It's a dashboard for executives at the same fictional distributor, built to answer one question before a monthly meeting: *are we on track, and if not, where is the problem?*
+
+![Supply Chain Health overview for March 2024](dashboard/screenshot.png)
+
+- **Overview:** six metrics against monthly targets, each with a status, the change from last year and a 12-month trend.
+- **Detail pages:** Sales & margin, Orders & shipping, and Suppliers, each with filters and breakdowns.
+- **Built with** React, TypeScript, shadcn/ui and Recharts. A pandas script prepares the data.
+
+The targets are made up, because the dataset has none.
+
 ## Repository structure
 
 ```
@@ -138,6 +151,9 @@ These patterns turned up during exploration but weren't investigated:
 │   ├── charts/              Chart scripts and SVGs
 │   ├── README.md            Full technical write-up
 │   └── findings.pdf         Stakeholder report
+├── dashboard/
+│   ├── export_data.py       Turns clean/cleaned/ into the dashboard's data file
+│   └── src/                 The React app; every figure is worked out in metrics.ts
 ├── download_data.py         Re-downloads the raw data from Kaggle
 └── requirements.txt
 ```
@@ -152,5 +168,15 @@ pip install -r requirements.txt
 python clean/clean.py              # rebuild clean/cleaned/ from data/
 python analysis/checks/P1/N1.py    # run any check or chart script from the project root
 ```
+
+To open the dashboard (needs [Node.js](https://nodejs.org) 22.12 or later):
+
+```bash
+cd dashboard
+npm ci
+npm run dev                        # then open the address it prints
+```
+
+After rebuilding `clean/cleaned/`, run `python dashboard/export_data.py` to update the dashboard's data.
 
 To fetch the raw data again, run `python download_data.py`. This needs Kaggle credentials.

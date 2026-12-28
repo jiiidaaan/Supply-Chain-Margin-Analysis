@@ -12,3 +12,7 @@ GLOSSARY.md
 
 # kagglehub download marker
 data/.complete/
+DASHBOARD-PRD.md
+
+# Pictures and other files the tests write
+tests/output/
