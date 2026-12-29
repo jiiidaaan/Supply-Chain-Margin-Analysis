@@ -128,7 +128,9 @@ These patterns turned up during exploration but weren't investigated:
 
 **Supply Chain Health** is a separate piece from the margin analysis above. It's a dashboard for executives at the same fictional distributor, built to answer one question before a monthly meeting: *are we on track, and if not, where is the problem?*
 
-![Supply Chain Health overview for March 2024](dashboard/screenshot.png)
+**[Open the live dashboard](https://dashboard-olive-omega-13.vercel.app)**
+
+[![Supply Chain Health overview for March 2024](dashboard/screenshot.png)](https://dashboard-olive-omega-13.vercel.app)
 
 - **Overview:** six metrics against monthly targets, each with a status, the change from last year and a 12-month trend.
 - **Detail pages:** Sales & margin, Orders & shipping, and Suppliers, each with filters and breakdowns.
