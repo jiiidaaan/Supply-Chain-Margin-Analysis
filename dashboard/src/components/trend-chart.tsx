@@ -6,7 +6,7 @@ import { lastTwelve, METRICS, type Data, type Metric, type MetricKey } from '@/m
 
 type Props = { metric: MetricKey; data: Data; month: string; showTarget: boolean; preview?: boolean; className?: string }
 
-/** A bar per month for the 12 months to `month`, which is black. `preview` has no tooltip, because the card over it is a link. */
+/** Grows from its set height to fill the card. A bar per month for the 12 months to `month`, which is black. `preview` has no tooltip, because the card over it is a link. */
 export function TrendChart({ metric, data, month, showTarget, preview = false, className }: Props) {
   const m: Metric = METRICS[metric]
   const points = lastTwelve(month).map((x) => ({ month: x, value: m.measure(data, [x]) }))
@@ -14,11 +14,12 @@ export function TrendChart({ metric, data, month, showTarget, preview = false, c
   return (
     <ChartContainer
       config={{ value: { label: m.label, color: 'var(--chart-1)' } }}
-      className={cn('mt-auto aspect-auto h-40 w-full', className)}
+      className={cn('aspect-auto h-40 w-full grow', className)}
       aria-hidden={preview || undefined}
     >
       <BarChart
         data={points}
+        barCategoryGap="30%" // bars widen with the card
         margin={{ top: 4, right: -9, bottom: 0, left: -9 }} // the first and last bars line up with the card's text
         accessibilityLayer={!preview}
         title={preview ? undefined : `${m.label}, 12 months to ${longMonth(month)}`}
@@ -42,7 +43,7 @@ export function TrendChart({ metric, data, month, showTarget, preview = false, c
             }
           />
         )}
-        <Bar dataKey="value" barSize={12} radius={4} isAnimationActive={false}>
+        <Bar dataKey="value" radius={4} isAnimationActive={false}>
           {points.map((p) => <Cell key={p.month} fill={p.month === month ? 'var(--chart-1)' : 'var(--chart-2)'} />)}
         </Bar>
         {showTarget && <ReferenceLine y={m.target} stroke="#55585c" strokeWidth={1.25} strokeDasharray="4 4" />}

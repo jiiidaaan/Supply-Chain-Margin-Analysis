@@ -36,7 +36,7 @@ function Heading({ metric, data, month, filtered, href, title }: Props & { title
   const status = filtered ? null : statusOf(m, m.measure(data, [month]))
   return (
     <div className="flex h-7 items-center justify-between gap-3">
-      <h2 className="text-[15px] font-semibold">
+      <h2 className="text-heading font-semibold">
         {href ? (
           <a href={href} aria-label={title && `${title}, on-time rate`} className="outline-none after:absolute after:inset-0 after:z-10">
             {title ?? m.label}
@@ -95,7 +95,7 @@ function Dial({ metric, data, month }: Props) {
   const m: Metric = METRICS[metric]
   const value = m.measure(data, [month])
   return (
-    <div data-dial className="relative w-34 flex-none">
+    <div data-dial className="@container relative w-[clamp(136px,min(10.6vw,19vh),240px)] flex-none">
       <svg viewBox="0 0 140 140" fill="none" strokeWidth="8" aria-hidden className="block w-full">
         <g transform="rotate(-90 70 70)">
           <circle cx="70" cy="70" r={R} stroke="#d3d6d9" />
@@ -107,7 +107,7 @@ function Dial({ metric, data, month }: Props) {
       </svg>
       <p
         data-value
-        className={cn('absolute inset-0 flex items-center justify-center font-medium', value === null ? 'text-xl text-muted-foreground' : 'text-3xl tracking-[-0.03em]')}
+        className={cn('absolute inset-0 flex items-center justify-center font-medium', value === null ? 'text-[14.5cqw] text-muted-foreground' : 'text-[22cqw] tracking-[-0.03em]')}
       >
         {formatValue(m.unit, value)}
       </p>

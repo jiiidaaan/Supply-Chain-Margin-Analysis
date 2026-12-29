@@ -12,7 +12,7 @@ export function Panel({ title, note, className, children }: { title: string; not
   return (
     <Glass data-panel={title} className={className}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-        <h2 className="text-[15px] font-semibold">{title}</h2>
+        <h2 className="text-heading font-semibold">{title}</h2>
         {note && <p className="text-[13px] text-muted-foreground">{note}</p>}
       </div>
       {children}

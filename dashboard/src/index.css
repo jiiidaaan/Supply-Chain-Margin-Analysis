@@ -4,6 +4,10 @@
 @import "@fontsource-variable/red-hat-display";
 
 @theme inline {
+    /* Grows with the window, because the longest headings only fit at 16px on a 1280px one. */
+    --text-heading: clamp(16px, 1.25vw, 20px);
+    --text-heading--line-height: 1.4;
+    --text-heading--letter-spacing: -0.025em;
     --font-heading: var(--font-sans);
     --font-sans: 'Red Hat Display Variable', sans-serif;
     --color-sidebar-ring: var(--sidebar-ring);

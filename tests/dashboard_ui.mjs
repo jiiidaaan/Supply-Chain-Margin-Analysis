@@ -244,7 +244,7 @@ tests.look = async () => {
   const box = (selector) => page.locator(selector).boundingBox()
   const near = (what, a, b, by = 2) => { if (Math.abs(a - b) > by) problems.push(`look: ${what}: ${Math.round(a)} and ${Math.round(b)} should match`) }
   const name = page.getByText('Supply Chain Health', { exact: true })
-  check('look: name', ['27px', '600'], await name.evaluate((e) => [getComputedStyle(e).fontSize, getComputedStyle(e).fontWeight]))
+  check('look: name', ['37.76px', '600'], await name.evaluate((e) => [getComputedStyle(e).fontSize, getComputedStyle(e).fontWeight]))
   check('look: font', true, await name.evaluate((e) => getComputedStyle(e).fontFamily.startsWith('"Red Hat Display Variable"')
     && [...document.fonts].some((f) => f.family.includes('Red Hat Display') && f.status === 'loaded')))
   check('look: page title is only for screen readers', true, (await box('h1')).width <= 1)
@@ -299,6 +299,98 @@ tests.look = async () => {
   for (const [i, x] of [area.width - 37, area.width - 6].entries()) {
     await page.mouse.move(area.x + x, area.y + area.height / 2)
     check(`sales: hover shows ${want.trend[i]}`, true, await tip.filter({ hasText: want.trend[i] }).waitFor().then(() => true, () => false))
+  }
+}
+
+// The dashboard name grows with the window without pushing the menu off centre or the cards down.
+tests.name = async () => {
+  const page = await open('#/sales')
+  for (const [width, size] of [[1280, 37.76], [1440, 42.48], [1889, 48]]) {
+    await page.setViewportSize({ width, height: 922 })
+    const found = await page.evaluate(() => {
+      const box = (s) => document.querySelector(s).getBoundingClientRect()
+      const [name, nav, header] = [box('header > span'), box('nav'), box('header')]
+      return {
+        size: Math.round(parseFloat(getComputedStyle(document.querySelector('header > span')).fontSize) * 100) / 100,
+        centred: Math.abs(nav.left + nav.width / 2 - document.documentElement.clientWidth / 2) <= 2,
+        clearOfMenu: name.right < nav.left,
+        headerHeight: Math.round(header.height),
+      }
+    })
+    check(`name at ${width}px`, { size, centred: true, clearOfMenu: true, headerHeight: 54 }, found)
+  }
+}
+
+// Card headings grow with the window and never wrap.
+tests.headings = async () => {
+  for (const key of ['overview', 'sales', 'orders', 'suppliers']) {
+    const page = await open(`#/${key}`)
+    for (const [width, size] of [[1280, '16px'], [1440, '18px'], [1920, '20px']]) {
+      await page.setViewportSize({ width, height: 900 })
+      const found = await page.locator('main h2').evaluateAll((all) => all.map((h) => [h.textContent, getComputedStyle(h).fontSize, h.getBoundingClientRect().height < 30]))
+      check(`headings ${key} at ${width}px: size, on one line`, found.map(([text]) => [text, size, true]), found)
+      await layout(page, `headings-${key}-${width}`)
+    }
+  }
+}
+
+// A wide window has no empty strips at the sides.
+tests.wide = async () => {
+  for (const key of ['overview', 'sales', 'orders', 'suppliers']) {
+    const page = await open(`#/${key}`)
+    await page.setViewportSize({ width: 1920, height: 1000 })
+    const margins = () => page.evaluate(() => ['header', 'main'].flatMap((s) => {
+      const b = document.querySelector(s).getBoundingClientRect()
+      return [Math.round(b.left), Math.round(document.documentElement.clientWidth - b.right)]
+    }))
+    check(`wide ${key}: side margins`, [28, 28, 28, 28], await margins())
+    // Charts redraw just after the window changes size.
+    const widened = await page.waitForFunction(() => {
+      const bars = [...document.querySelectorAll('.recharts-bar-rectangle path')]
+      return bars.length > 0 && bars.every((b) => b.getBoundingClientRect().width > 15)
+    }).then(() => true, () => false)
+    check(`wide ${key}: trend bars widen with the card`, true, widened)
+    await layout(page, `wide-${key}`)
+  }
+}
+
+// A tall window has no empty bands inside the cards: charts, dials and tables take the spare height.
+tests.fill = async () => {
+  const page = await open('')
+  const gaps = () => page.evaluate(() => {
+    const box = (e) => e.getBoundingClientRect()
+    const bad = []
+    for (const card of document.querySelectorAll('main [data-metric]')) {
+      const [heading, row, chart] = [...card.children].map(box)
+      const svg = box(card.querySelector('.recharts-surface'))
+      const found = { headingToValue: row.top - heading.bottom, valueToChart: chart.top - row.bottom, chartBeyondBars: chart.height - svg.height }
+      for (const [k, v] of Object.entries(found)) if (Math.abs(v) > 20) bad.push(`${card.dataset.metric} ${k} ${Math.round(v)}px`)
+    }
+    return bad
+  })
+  for (const [width, height, dial] of [[1280, 800, 136], [1889, 922, 170], [1920, 1080, 195], [1889, 1300, 195]]) {
+    await page.setViewportSize({ width, height })
+    await page.waitForTimeout(400) // charts redraw just after the window changes size
+    check(`fill overview ${width}x${height}: empty bands`, [], await gaps())
+    const dials = await page.locator('[data-dial]').evaluateAll((d) => d.map((e) => e.getBoundingClientRect().width))
+    check(`fill overview ${width}x${height}: dials at least ${dial}px wide`, true, dials.length === 2 && dials.every((w) => w >= dial - 1))
+    if (height > 860) check(`fill overview ${width}x${height}: page height, so no scrolling`, height, await page.evaluate(() => document.documentElement.scrollHeight))
+    await layout(page, `fill-overview-${width}x${height}`)
+  }
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.waitForTimeout(400)
+  check('fill overview: shrinks back with the window', true, (await page.evaluate(() => document.documentElement.scrollHeight)) <= 860)
+
+  for (const [key, title] of [['sales', 'Products by profit, lowest first'], ['suppliers', 'Suppliers by on-time rate, lowest first']]) {
+    await page.goto(`${url}/#/${key}`)
+    await page.setViewportSize({ width: 1889, height: 1000 })
+    const below = await page.locator(`[data-panel="${title}"]`).evaluate((p) => {
+      const table = p.querySelector('[role=region]').getBoundingClientRect()
+      const next = p.querySelector('[role=region]').nextElementSibling?.getBoundingClientRect().top
+      return (next ?? p.getBoundingClientRect().bottom) - table.bottom
+    })
+    check(`fill ${key}: table reaches the bottom of its card`, true, below <= 24)
+    await layout(page, `fill-${key}`)
   }
 }
 

@@ -53,9 +53,9 @@ export default function App() {
   }, [page])
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-7xl flex-col gap-4.5 px-7 pt-5 pb-4.5">
+    <div className="flex min-h-screen flex-col gap-4.5 px-7 pt-5 pb-4.5">
       <header className="grid grid-cols-[1fr_auto_1fr] items-center gap-5">
-        <span className="text-[27px] leading-[1.1] font-semibold tracking-[-0.025em] whitespace-nowrap">Supply Chain Health</span>
+        <span className="text-[clamp(34px,2.95vw,48px)] leading-[1.1] font-semibold tracking-[-0.025em] whitespace-nowrap">Supply Chain Health</span>
         <nav aria-label="Pages" className="flex gap-1 rounded-full bg-[#1b1d1f] p-1.25">
           {(Object.keys(NAV) as PageKey[]).map((p) => (
             <a

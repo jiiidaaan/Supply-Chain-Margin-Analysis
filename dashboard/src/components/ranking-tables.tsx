@@ -13,7 +13,7 @@ function Scroll({ label, children }: { label: string; children: ReactNode }) {
       role="region"
       aria-label={label}
       tabIndex={0}
-      className="max-h-[21.25rem] overflow-y-auto rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring [&_[data-slot=table-container]]:overflow-visible [&_td]:h-[41px] [&_td]:px-2.5 [&_td]:py-0 [&_td]:font-medium [&_th]:sticky [&_th]:top-0 [&_th]:z-10 [&_th]:h-8 [&_th]:bg-[#f0f2f3] [&_th]:px-2.5 [&_th]:text-[13px] [&_th]:text-muted-foreground [&_tr]:border-foreground/12"
+      className="h-[21.25rem] grow overflow-y-auto rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring [&_[data-slot=table-container]]:overflow-visible [&_td]:h-[41px] [&_td]:px-2.5 [&_td]:py-0 [&_td]:font-medium [&_th]:sticky [&_th]:top-0 [&_th]:z-10 [&_th]:h-8 [&_th]:bg-[#f0f2f3] [&_th]:px-2.5 [&_th]:text-[13px] [&_th]:text-muted-foreground [&_tr]:border-foreground/12"
     >
       {children}
     </div>
